@@ -1,11 +1,16 @@
 package org.hamedTech;
 
+import java.util.concurrent.RecursiveTask;
+
 public class Factory {
 
     public static void main(String[] args){
 
         Shape rectangle = ShapeFactory.createShape("circular");
         rectangle.drow();
+
+        Notification notification = NotifFactory.creareNotification("email");
+        notification.message("Hi this is hamed form glasgow!!!");
 
     }
 
@@ -61,5 +66,41 @@ class ShapeFactory{
 }
 
 
+//notification factory method
 
+interface Notification{
+    void message(String msg);
+}
+
+class SmsNotif implements Notification{
+
+    @Override
+    public void message(String msg) {
+        System.out.println("sms has been sent" + msg);
+    }
+}
+
+class EmailNotif implements Notification{
+
+    @Override
+    public void message(String msg) {
+        System.out.println("email has been sent" + msg);
+    }
+}
+
+
+
+
+class NotifFactory{
+
+    public static Notification creareNotification(String type) {
+        if(type.equalsIgnoreCase("EMAIL")){
+            return new EmailNotif();
+        }else if(type.equalsIgnoreCase("SMS")){
+            return new SmsNotif();
+        }
+
+        throw new IllegalArgumentException("the method is not valid");
+    }
+}
 
